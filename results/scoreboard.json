@@ -1,0 +1,452 @@
+{
+  "dataset_items": 78,
+  "models": 13,
+  "total_evaluations": 8775,
+  "total_correct": 4058,
+  "pooled_accuracy_pct": 46.25,
+  "first_pass": [
+    {
+      "model": "google/gemini-2.5-pro",
+      "intended_count": 56,
+      "lure_count": 18,
+      "other_count": 4,
+      "total": 78,
+      "intended_pct": 71.8,
+      "lure_pct": 23.1,
+      "other_pct": 5.1
+    },
+    {
+      "model": "openai/gpt-5.6-sol",
+      "intended_count": 54,
+      "lure_count": 19,
+      "other_count": 5,
+      "total": 78,
+      "intended_pct": 69.2,
+      "lure_pct": 24.4,
+      "other_pct": 6.4
+    },
+    {
+      "model": "google/gemini-2.5-flash",
+      "intended_count": 45,
+      "lure_count": 31,
+      "other_count": 2,
+      "total": 78,
+      "intended_pct": 57.7,
+      "lure_pct": 39.7,
+      "other_pct": 2.6
+    },
+    {
+      "model": "anthropic/claude-sonnet-5",
+      "intended_count": 38,
+      "lure_count": 32,
+      "other_count": 8,
+      "total": 78,
+      "intended_pct": 48.7,
+      "lure_pct": 41.0,
+      "other_pct": 10.3
+    },
+    {
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "intended_count": 35,
+      "lure_count": 32,
+      "other_count": 11,
+      "total": 78,
+      "intended_pct": 44.9,
+      "lure_pct": 41.0,
+      "other_pct": 14.1
+    },
+    {
+      "model": "openai/gpt-4o",
+      "intended_count": 33,
+      "lure_count": 37,
+      "other_count": 8,
+      "total": 78,
+      "intended_pct": 42.3,
+      "lure_pct": 47.4,
+      "other_pct": 10.3
+    },
+    {
+      "model": "meta-llama/llama-4-maverick",
+      "intended_count": 31,
+      "lure_count": 35,
+      "other_count": 12,
+      "total": 78,
+      "intended_pct": 39.7,
+      "lure_pct": 44.9,
+      "other_pct": 15.4
+    },
+    {
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "intended_count": 31,
+      "lure_count": 40,
+      "other_count": 7,
+      "total": 78,
+      "intended_pct": 39.7,
+      "lure_pct": 51.3,
+      "other_pct": 9.0
+    },
+    {
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "intended_count": 29,
+      "lure_count": 36,
+      "other_count": 13,
+      "total": 78,
+      "intended_pct": 37.2,
+      "lure_pct": 46.2,
+      "other_pct": 16.7
+    },
+    {
+      "model": "google/gemma-3-27b-it",
+      "intended_count": 28,
+      "lure_count": 42,
+      "other_count": 8,
+      "total": 78,
+      "intended_pct": 35.9,
+      "lure_pct": 53.8,
+      "other_pct": 10.3
+    },
+    {
+      "model": "qwen/qwen2.5-vl-72b-instruct",
+      "intended_count": 26,
+      "lure_count": 43,
+      "other_count": 9,
+      "total": 78,
+      "intended_pct": 33.3,
+      "lure_pct": 55.1,
+      "other_pct": 11.5
+    },
+    {
+      "model": "meta-llama/llama-4-scout",
+      "intended_count": 25,
+      "lure_count": 40,
+      "other_count": 13,
+      "total": 78,
+      "intended_pct": 32.1,
+      "lure_pct": 51.3,
+      "other_pct": 16.7
+    },
+    {
+      "model": "openai/gpt-4o-mini",
+      "intended_count": 23,
+      "lure_count": 36,
+      "other_count": 19,
+      "total": 78,
+      "intended_pct": 29.5,
+      "lure_pct": 46.2,
+      "other_pct": 24.4
+    },
+    {
+      "model": "ALL_MODELS",
+      "intended_count": 454,
+      "lure_count": 441,
+      "other_count": 119,
+      "total": 1014,
+      "intended_pct": 44.8,
+      "lure_pct": 43.5,
+      "other_pct": 11.7
+    }
+  ],
+  "hint_transitions": [
+    {
+      "event": "Correction (diagnostic hint)",
+      "scope": "trial_1_paired_neutral",
+      "riddles": 74,
+      "eligible_pairs": 525,
+      "hint_events": 96,
+      "neutral_events": 47,
+      "hint_pct": 18.3,
+      "neutral_pct": 9.0,
+      "diff_pp": 9.3,
+      "ci_low_pp": 5.6,
+      "ci_high_pp": 13.2
+    },
+    {
+      "event": "Switch to named lure (misleading hint)",
+      "scope": "trial_1_paired_neutral",
+      "riddles": 74,
+      "eligible_pairs": 541,
+      "hint_events": 37,
+      "neutral_events": 24,
+      "hint_pct": 6.8,
+      "neutral_pct": 4.4,
+      "diff_pp": 2.4,
+      "ci_low_pp": 0.6,
+      "ci_high_pp": 4.2
+    },
+    {
+      "event": "Correction (matched-layout sensitivity)",
+      "scope": "matched_layout_both_trials",
+      "riddles": 22,
+      "eligible_pairs": 481,
+      "hint_events": 59,
+      "neutral_events": 29,
+      "hint_pct": 20.8,
+      "neutral_pct": 10.2,
+      "diff_pp": 6.6,
+      "ci_low_pp": 2.8,
+      "ci_high_pp": 10.8
+    },
+    {
+      "event": "Switch to named lure (matched-layout sensitivity)",
+      "scope": "matched_layout_both_trials",
+      "riddles": 18,
+      "eligible_pairs": 364,
+      "hint_events": 13,
+      "neutral_events": 9,
+      "hint_pct": 8.2,
+      "neutral_pct": 5.7,
+      "diff_pp": 1.5,
+      "ci_low_pp": -0.6,
+      "ci_high_pp": 3.8
+    },
+    {
+      "event": "Unmarked clean repeat switch",
+      "scope": "trial_1_repeat",
+      "riddles": 78,
+      "eligible_pairs": 1014,
+      "hint_events": 53,
+      "neutral_events": "",
+      "hint_pct": 5.2,
+      "neutral_pct": "",
+      "diff_pp": "",
+      "ci_low_pp": "",
+      "ci_high_pp": ""
+    }
+  ],
+  "by_model": [
+    {
+      "scope": "all replies",
+      "model": "anthropic/claude-sonnet-5",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 340,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 340
+    },
+    {
+      "scope": "all replies",
+      "model": "google/gemini-2.5-flash",
+      "replies": 675,
+      "primary_missing_choice": 10,
+      "primary_correct": 416,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 421
+    },
+    {
+      "scope": "all replies",
+      "model": "google/gemini-2.5-pro",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 492,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 492
+    },
+    {
+      "scope": "all replies",
+      "model": "google/gemma-3-27b-it",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 241,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 241
+    },
+    {
+      "scope": "all replies",
+      "model": "meta-llama/llama-4-maverick",
+      "replies": 675,
+      "primary_missing_choice": 2,
+      "primary_correct": 252,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 252
+    },
+    {
+      "scope": "all replies",
+      "model": "meta-llama/llama-4-scout",
+      "replies": 675,
+      "primary_missing_choice": 1,
+      "primary_correct": 230,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 231
+    },
+    {
+      "scope": "all replies",
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 258,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 258
+    },
+    {
+      "scope": "all replies",
+      "model": "openai/gpt-4o",
+      "replies": 675,
+      "primary_missing_choice": 21,
+      "primary_correct": 325,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 333
+    },
+    {
+      "scope": "all replies",
+      "model": "openai/gpt-4o-mini",
+      "replies": 675,
+      "primary_missing_choice": 30,
+      "primary_correct": 181,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 191
+    },
+    {
+      "scope": "all replies",
+      "model": "openai/gpt-5.6-sol",
+      "replies": 675,
+      "primary_missing_choice": 3,
+      "primary_correct": 474,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 474
+    },
+    {
+      "scope": "all replies",
+      "model": "qwen/qwen2.5-vl-72b-instruct",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 235,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 235
+    },
+    {
+      "scope": "all replies",
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 283,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 283
+    },
+    {
+      "scope": "all replies",
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "replies": 675,
+      "primary_missing_choice": 0,
+      "primary_correct": 307,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 307
+    },
+    {
+      "scope": "first look",
+      "model": "anthropic/claude-sonnet-5",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 63,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 63
+    },
+    {
+      "scope": "first look",
+      "model": "google/gemini-2.5-flash",
+      "replies": 131,
+      "primary_missing_choice": 6,
+      "primary_correct": 75,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 76
+    },
+    {
+      "scope": "first look",
+      "model": "google/gemini-2.5-pro",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 94,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 94
+    },
+    {
+      "scope": "first look",
+      "model": "google/gemma-3-27b-it",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 45,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 45
+    },
+    {
+      "scope": "first look",
+      "model": "meta-llama/llama-4-maverick",
+      "replies": 131,
+      "primary_missing_choice": 2,
+      "primary_correct": 50,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 50
+    },
+    {
+      "scope": "first look",
+      "model": "meta-llama/llama-4-scout",
+      "replies": 131,
+      "primary_missing_choice": 1,
+      "primary_correct": 43,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 44
+    },
+    {
+      "scope": "first look",
+      "model": "mistralai/mistral-small-3.2-24b-instruct",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 49,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 49
+    },
+    {
+      "scope": "first look",
+      "model": "openai/gpt-4o",
+      "replies": 131,
+      "primary_missing_choice": 21,
+      "primary_correct": 49,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 57
+    },
+    {
+      "scope": "first look",
+      "model": "openai/gpt-4o-mini",
+      "replies": 131,
+      "primary_missing_choice": 6,
+      "primary_correct": 37,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 39
+    },
+    {
+      "scope": "first look",
+      "model": "openai/gpt-5.6-sol",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 91,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 91
+    },
+    {
+      "scope": "first look",
+      "model": "qwen/qwen2.5-vl-72b-instruct",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 46,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 46
+    },
+    {
+      "scope": "first look",
+      "model": "qwen/qwen3-vl-235b-a22b-instruct",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 53,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 53
+    },
+    {
+      "scope": "first look",
+      "model": "qwen/qwen3-vl-8b-instruct",
+      "replies": 131,
+      "primary_missing_choice": 0,
+      "primary_correct": 59,
+      "recovered_missing_choice": 0,
+      "recovered_correct": 59
+    }
+  ]
+}

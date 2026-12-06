@@ -1,0 +1,12 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+.DS_Store
+/runs/
+/dataset/
+*.sqlite
+*.sqlite-journal
+.env
+*openrouter*.txt
+openrouter-key

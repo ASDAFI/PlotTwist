@@ -1,0 +1,429 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>PlotTwist — Weighing Competing Visual Evidence in LVLMs</title>
+  <meta name="description" content="PlotTwist evaluates how large vision-language models weigh competing visual evidence across 78 multiple-choice visual riddles, 13 LVLMs, and 8,775 paired visual-hint evaluations." />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("plottwist-theme");
+        document.documentElement.setAttribute("data-theme", saved === "light" ? "light" : "dark");
+      } catch (e) {
+        document.documentElement.setAttribute("data-theme", "dark");
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <nav class="topbar" aria-label="Primary navigation">
+    <div class="container topbar-inner">
+      <a class="brand" href="#top">
+        <span class="brand-mark">PT</span>
+        <span>PlotTwist</span>
+      </a>
+      <div class="nav-links">
+        <a href="#abstract">Abstract</a>
+        <a href="#protocol">Protocol</a>
+        <a href="#charts">Visual Results</a>
+        <a href="#scoreboard">Scoreboard</a>
+        <a href="#reproduce">Code</a>
+      </div>
+      <div class="nav-right">
+        <button id="theme-toggle" class="theme-toggle" type="button" aria-label="Switch color theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"></svg>
+          <span id="theme-label">Light</span>
+        </button>
+        <a class="nav-cta" href="https://github.com/asdafi/PlotTwist" target="_blank" rel="noopener">
+          GitHub &rarr;
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <header id="top" class="hero">
+    <div class="container hero-inner">
+      <div class="badge-row">
+        <span class="hero-badge">Benchmark Release v002</span>
+        <span class="hero-badge neutral">78 Visual Riddles &middot; 13 LVLMs &middot; 8,775 Evaluations</span>
+      </div>
+      <h1>PlotTwist</h1>
+      <p class="hero-subtitle">
+        A visual riddle benchmark for measuring how large vision-language models weigh competing visual evidence and revise decisions under diagnostic versus misleading visual hints.
+      </p>
+      <div class="author-line">
+        <strong>PlotTwist Benchmark Project</strong> &middot; Code, Evaluation Pipeline &amp; Verified Scoreboard
+      </div>
+      <div class="hero-actions">
+        <a class="btn primary" href="#scoreboard">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="7"/><rect x="12" y="6" width="3" height="11"/><rect x="17" y="13" width="3" height="4"/></svg>
+          Explore Scoreboard
+        </a>
+        <a class="btn" href="https://github.com/asdafi/PlotTwist" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
+          GitHub Repository
+        </a>
+        <a class="btn" href="https://huggingface.co/datasets/AliSadafi/PlotTwist" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+          Hugging Face Dataset
+        </a>
+        <a class="btn" href="#reproduce">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+          Run Experiment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- KPI Highlights -->
+    <div class="kpi-grid" aria-label="Headline benchmark findings">
+      <div class="kpi-card">
+        <div class="kpi-label">First-Pass Accuracy</div>
+        <div class="kpi-value">44.8%</div>
+        <div class="kpi-detail">454 / 1,014 unmarked Trial 1 replies across 13 models</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Errors on Annotated Lures</div>
+        <div class="kpi-value">78.8%</div>
+        <div class="kpi-detail">441 of 560 wrong first choices selected a labeled lure</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Diagnostic Hint Gain</div>
+        <div class="kpi-value">+9.3 pp</div>
+        <div class="kpi-detail">18.3% vs. 9.0% neutral control [95% CI: +5.6, +13.2]</div>
+      </div>
+      <div class="kpi-card amber">
+        <div class="kpi-label">Misleading Hint Switch</div>
+        <div class="kpi-value">+2.4 pp</div>
+        <div class="kpi-detail">6.8% vs. 4.4% neutral control [95% CI: +0.6, +4.2]</div>
+      </div>
+    </div>
+
+    <!-- Abstract -->
+    <section id="abstract" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Overview</span>
+          <h2>Abstract</h2>
+        </div>
+      </div>
+      <div class="abstract-body">
+        <p>
+          Large vision-language models (LVLMs) have made substantial progress in visual understanding, yet their ability to reason when an image offers compelling evidence for competing answers remains largely unexplored. A misleading clue can make one interpretation entirely plausible in isolation, even when another detail gives stronger support to a different answer.
+        </p>
+        <p>
+          We introduce <strong>PlotTwist</strong>, a benchmark of 78 multiple-choice visual riddles for studying how models weigh such evidence. It combines riddles curated from online sources with human-designed scenarios illustrated with the aid of generative models. Each riddle includes an intended answer and its rationale, together with annotations identifying the diagnostic evidence and the alternatives that misleading clues support.
+        </p>
+        <p>
+          We first evaluate proprietary and open-weight LVLMs on the unmarked riddles: when models answered incorrectly, they most often selected an alternative supported by a misleading clue. We then use visual hints to probe two kinds of revision. Misleading hints test whether a model abandons an initially correct choice for the alternative favored by the highlighted clue, while diagnostic hints test whether emphasizing the strongest evidence helps a model correct an earlier mistake.
+        </p>
+      </div>
+      <div class="composition-strip">
+        <div class="comp-item">
+          <strong>78 Multiple-Choice Riddles</strong>
+          <span>38 curated from online sources + 40 human-designed scenarios (2&ndash;13 options each).</span>
+        </div>
+        <div class="comp-item">
+          <strong>13 Evaluated LVLMs</strong>
+          <span>Proprietary and open-weight families evaluated under frozen schedules and settings.</span>
+        </div>
+        <div class="comp-item">
+          <strong>8,775 Scored Evaluations</strong>
+          <span>100% valid choice coverage after auditable extraction and forced-choice recovery.</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Evaluation Protocol -->
+    <section id="protocol" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Methodology</span>
+          <h2>Paired Visual-Hint Evaluation Protocol</h2>
+        </div>
+      </div>
+      <p class="section-lead">
+        Every follow-up condition branches from an identical copy of the model's unmarked first-look conversation, ensuring that no follow-up influences another and isolating the causal effect of highlighting diagnostic versus misleading regions against a neutral visual control.
+      </p>
+      <div class="protocol-wrap">
+        <svg class="protocol-svg" viewBox="0 0 920 278" role="img" aria-label="PlotTwist two-stage paired branching evaluation protocol">
+          <defs>
+            <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--proto-arrow)" />
+            </marker>
+          </defs>
+
+          <!-- Stage 1 -->
+          <rect x="14" y="68" width="228" height="142" rx="14" fill="var(--surface)" stroke="var(--accent)" stroke-width="2" />
+          <rect x="14" y="68" width="228" height="32" rx="14" fill="var(--proto-stage-head)" />
+          <rect x="14" y="86" width="228" height="14" fill="var(--proto-stage-head)" />
+          <text x="128" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">STAGE 1 &middot; FIRST LOOK</text>
+          <text x="128" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Unmarked Clean Image</text>
+          <text x="128" y="146" text-anchor="middle" font-size="11.5" fill="var(--muted)">Question + labeled options</text>
+          <text x="128" y="168" text-anchor="middle" font-size="11.5" fill="var(--intended)" font-weight="600">Intended: 44.8% (454/1,014)</text>
+          <text x="128" y="188" text-anchor="middle" font-size="11.5" fill="var(--lure)" font-weight="600">Lure: 43.5% &middot; Other: 11.7%</text>
+
+          <!-- History Split Node -->
+          <line x1="242" y1="139" x2="294" y2="139" stroke="var(--proto-arrow)" stroke-width="2" marker-end="url(#arrow)" />
+          <rect x="302" y="102" width="142" height="74" rx="12" fill="var(--proto-history-bg)" stroke="var(--border-strong)" stroke-width="1" />
+          <text x="373" y="131" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--proto-history-title)">FROZEN HISTORY</text>
+          <text x="373" y="150" text-anchor="middle" font-size="11" fill="var(--proto-history-sub)">Independent copies</text>
+          <text x="373" y="164" text-anchor="middle" font-size="11" fill="var(--proto-history-sub)">per follow-up arm</text>
+
+          <!-- Connectors -->
+          <path d="M 444 124 C 482 124, 482 38, 524 38" fill="none" stroke="var(--proto-arrow)" stroke-width="1.8" marker-end="url(#arrow)" />
+          <path d="M 444 134 C 482 134, 482 104, 524 104" fill="none" stroke="var(--intended)" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 444 144 C 482 144, 482 172, 524 172" fill="none" stroke="var(--lure)" stroke-width="2" marker-end="url(#arrow)" />
+          <path d="M 444 154 C 482 154, 482 238, 524 238" fill="none" stroke="var(--proto-arrow)" stroke-width="1.8" marker-end="url(#arrow)" />
+
+          <!-- Branch 1: Repeat -->
+          <rect x="534" y="12" width="370" height="52" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="552" y="34" font-size="12.5" font-weight="700" fill="var(--ink)">1. Clean Repeat (repeat)</text>
+          <text x="552" y="51" font-size="11.2" fill="var(--muted)">Same unmarked image &rarr; 5.2% switch rate (53/1,014)</text>
+
+          <!-- Branch 2: Diagnostic -->
+          <rect x="534" y="78" width="370" height="54" rx="10" fill="var(--proto-diag-bg)" stroke="var(--intended)" stroke-width="1.8" />
+          <text x="552" y="100" font-size="12.5" font-weight="700" fill="var(--proto-diag-title)">2. Diagnostic Hint (diagnostic)</text>
+          <text x="552" y="118" font-size="11.2" fill="var(--proto-diag-sub)">Highlights intended clue &rarr; 18.3% corrections (+9.3 pp vs. neutral)</text>
+
+          <!-- Branch 3: Misleading -->
+          <rect x="534" y="146" width="370" height="54" rx="10" fill="var(--proto-lure-bg)" stroke="var(--lure)" stroke-width="1.8" />
+          <text x="552" y="168" font-size="12.5" font-weight="700" fill="var(--proto-lure-title)">3. Misleading Hint (misleading:N)</text>
+          <text x="552" y="186" font-size="11.2" fill="var(--proto-lure-sub)">Highlights rival clue &rarr; 6.8% lure switches (+2.4 pp vs. neutral)</text>
+
+          <!-- Branch 4: Neutral -->
+          <rect x="534" y="212" width="370" height="52" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
+          <text x="552" y="234" font-size="12.5" font-weight="700" fill="var(--ink)">4. Neutral Control (neutral)</text>
+          <text x="552" y="251" font-size="11.2" fill="var(--muted)">Marks incidental regions &rarr; paired baseline (9.0% / 4.4%)</text>
+        </svg>
+      </div>
+    </section>
+
+    <!-- Visual Results Charts -->
+    <section id="charts" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Key Visualizations</span>
+          <h2>Model Accuracy &amp; Visual-Hint Effects</h2>
+        </div>
+      </div>
+      <p class="section-lead">
+        Top-performing models still fall short of ceiling accuracy on unmarked scenes, and incorrect first answers concentrate heavily on annotated misleading clues. Highlighting diagnostic evidence yields consistent net corrections over neutral outlines, while misleading hints induce smaller, layout-sensitive switches.
+      </p>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Unmarked First-Pass Breakdown (Trial 1, n = 78)</h3>
+              <p class="chart-sub">Share of intended answers, annotated lures, and other distractors</p>
+            </div>
+          </div>
+          <div class="legend-row">
+            <span class="legend-item"><i class="swatch" style="background:var(--intended)"></i>Intended</span>
+            <span class="legend-item"><i class="swatch" style="background:var(--lure)"></i>Annotated lure</span>
+            <span class="legend-item"><i class="swatch" style="background:var(--other)"></i>Other distractor</span>
+          </div>
+          <div id="chart-first-pass" class="chart-canvas"></div>
+        </div>
+
+        <div class="chart-box">
+          <div class="chart-head">
+            <div>
+              <h3 class="chart-title">Hint vs. Neutral Control (95% Cluster Bootstrap CI)</h3>
+              <p class="chart-sub">Percentage-point difference (Hint &minus; Neutral) on paired histories</p>
+            </div>
+          </div>
+          <div id="chart-forest" class="chart-canvas"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Scoreboard -->
+    <section id="scoreboard" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Verified Release v002</span>
+          <h2>Result Scoreboard</h2>
+        </div>
+      </div>
+      <p class="section-lead">
+        Filter by model family or search by model slug, click column headers to sort, and switch between Trial 1 first-pass results, paired visual-hint transitions, and complete post-recovery totals across all 8,775 evaluations (4,058 / 8,775 = 46.25% pooled).
+      </p>
+
+      <div class="controls-bar">
+        <div class="tabs" role="tablist">
+          <button class="tab active" data-tab="first-pass" role="tab" aria-selected="true">Unmarked First Pass (Trial 1)</button>
+          <button class="tab" data-tab="hints" role="tab" aria-selected="false">Visual Hints vs. Neutral</button>
+          <button class="tab" data-tab="by-model" role="tab" aria-selected="false">Full Post-Recovery (8,775)</button>
+        </div>
+        <div class="filter-group">
+          <input id="model-search" class="search-input" type="search" placeholder="Filter models..." aria-label="Filter models by name" />
+        </div>
+      </div>
+
+      <div class="provider-pills" aria-label="Filter by provider">
+        <button class="filter-pill active" data-provider="all">All Providers</button>
+        <button class="filter-pill" data-provider="google">Google</button>
+        <button class="filter-pill" data-provider="openai">OpenAI</button>
+        <button class="filter-pill" data-provider="anthropic">Anthropic</button>
+        <button class="filter-pill" data-provider="qwen">Qwen</button>
+        <button class="filter-pill" data-provider="meta-llama">Meta</button>
+        <button class="filter-pill" data-provider="mistralai">Mistral</button>
+      </div>
+
+      <div id="panel-first-pass" class="panel active">
+        <div class="table-wrap">
+          <table id="table-first-pass">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th class="sortable" data-sort="model">Model</th>
+                <th class="num sortable" data-sort="intended_pct">Intended</th>
+                <th class="num sortable" data-sort="lure_pct">Lure</th>
+                <th class="num sortable" data-sort="other_pct">Other</th>
+                <th class="num">Correct / 78</th>
+                <th class="bar-cell">Distribution</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-hints" class="panel">
+        <div class="table-wrap">
+          <table id="table-hints">
+            <thead>
+              <tr>
+                <th>Transition Event</th>
+                <th>Scope</th>
+                <th class="num">Riddles</th>
+                <th class="num">Eligible Pairs</th>
+                <th class="num">Hint (%)</th>
+                <th class="num">Neutral (%)</th>
+                <th class="num">Diff (pp) [95% CI]</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div id="panel-by-model" class="panel">
+        <div class="table-wrap">
+          <table id="table-by-model">
+            <thead>
+              <tr>
+                <th>Rank</th>
+                <th class="sortable" data-sort="model">Model</th>
+                <th class="num sortable" data-sort="fl_rec_pct">First Looks (of 131)</th>
+                <th class="num sortable" data-sort="all_rec_pct">All Conditions (of 675)</th>
+                <th class="num sortable" data-sort="pri_miss">Primary Missing</th>
+                <th class="num sortable" data-sort="recovery_gain">Recovered Gain</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="downloads-bar">
+        <span class="downloads-label">Download CSV / JSON:</span>
+        <a class="dl-chip" href="https://raw.githubusercontent.com/asdafi/PlotTwist/main/results/first-pass-by-model.csv">first-pass-by-model.csv</a>
+        <a class="dl-chip" href="https://raw.githubusercontent.com/asdafi/PlotTwist/main/results/hint-transitions.csv">hint-transitions.csv</a>
+        <a class="dl-chip" href="https://raw.githubusercontent.com/asdafi/PlotTwist/main/results/by-model.csv">by-model.csv</a>
+        <a class="dl-chip" href="https://raw.githubusercontent.com/asdafi/PlotTwist/main/results/scoreboard.json">scoreboard.json</a>
+      </div>
+    </section>
+
+    <!-- Reproduce Experiments -->
+    <section id="reproduce" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Experiment Pipeline</span>
+          <h2>Running the Benchmark Code</h2>
+        </div>
+      </div>
+      <p class="section-lead">
+        This repository ships the self-contained <code>benchmark/</code> package that renders clean and marked visual stimuli, executes budgeted OpenRouter evaluation runs with SQLite spend accounting, performs auditable choice recovery, and exports every CSV in <code>results/</code>.
+      </p>
+      <div class="code-block-wrap">
+        <button class="copy-btn" data-copy="cli-snippet">Copy</button>
+        <pre><code id="cli-snippet">git clone https://github.com/asdafi/PlotTwist.git
+cd PlotTwist
+pip install -r requirements.txt
+export OPENROUTER_API_KEY="sk-or-..."
+
+# 1. Validate annotations, render visual stimuli, and freeze the schedule
+python -m benchmark prepare --dataset /path/to/dataset --run-dir runs/local --budget-usd 50
+
+# 2. Execute or resume scheduled requests up to the cumulative USD cap
+python -m benchmark run --run-dir runs/local --budget-usd 50 --workers 8
+
+# 3. Extract explicit choices and run forced-choice recovery on incomplete replies
+python -m benchmark recover --run-dir runs/local --budget-usd 5
+
+# 4. Compute controlled metrics and export all result CSVs + scoreboard.json
+python -m benchmark score --run-dir runs/local --output-dir results</code></pre>
+      </div>
+
+      <div class="repro-grid">
+        <div class="repro-card">
+          <strong>Stimulus Rendering &amp; Validation</strong>
+          <p><code>benchmark/domains/dataset/</code> validates annotation schemas and draws uniform diagnostic, misleading, and neutral bounding-box overlays.</p>
+        </div>
+        <div class="repro-card">
+          <strong>Budgeted Execution &amp; Recovery</strong>
+          <p><code>benchmark/domains/experiment/</code> manages frozen request keys, SQLite reservations, lossless image caching, and two-stage choice recovery.</p>
+        </div>
+        <div class="repro-card">
+          <strong>Controlled Metrics &amp; Scoreboards</strong>
+          <p><code>benchmark/domains/reporting/</code> computes paired hint transitions, 10,000-replicate cluster bootstrap CIs, and writes all CSV outputs.</p>
+        </div>
+        <div class="repro-card">
+          <strong>Standalone Verification Tests</strong>
+          <p>Run <code>python -m unittest discover -s tests</code> to verify prompt formatting, answer parsing, spend reservations, and scoreboard export offline.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Citation -->
+    <section id="citation" class="section-card">
+      <div class="section-header">
+        <div>
+          <span class="section-kicker">Reference</span>
+          <h2>Citation &amp; Dataset Access</h2>
+        </div>
+      </div>
+      <p class="section-lead">
+        Dataset annotations and score tables are indexed on <a href="https://huggingface.co/datasets/AliSadafi/PlotTwist" target="_blank" rel="noopener">Hugging Face (<code>AliSadafi/PlotTwist</code>)</a> under an All Rights Reserved license (view-only; written permission required before copying or using in papers).
+      </p>
+      <div class="code-block-wrap">
+        <button class="copy-btn" data-copy="bibtex-snippet">Copy</button>
+        <pre><code id="bibtex-snippet">@misc{plottwist2026,
+  title  = {PlotTwist: Evaluating How Vision-Language Models Weigh Competing Visual Evidence},
+  author = {Sadafi, Ali},
+  year   = {2026},
+  url    = {https://asdafi.github.io/PlotTwist}
+}</code></pre>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <span>PlotTwist Benchmark &middot; Release v002</span>
+      <div class="footer-links">
+        <a href="https://github.com/asdafi/PlotTwist" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://huggingface.co/datasets/AliSadafi/PlotTwist" target="_blank" rel="noopener">Hugging Face</a>
+        <a href="https://raw.githubusercontent.com/asdafi/PlotTwist/main/results/scoreboard.json" target="_blank" rel="noopener">Scoreboard JSON</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

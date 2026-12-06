@@ -1,0 +1,6 @@
+event,scope,riddles,eligible_pairs,hint_events,neutral_events,hint_pct,neutral_pct,diff_pp,ci_low_pp,ci_high_pp
+Correction (diagnostic hint),trial_1_paired_neutral,74,525,96,47,18.3,9.0,9.3,5.6,13.2
+Switch to named lure (misleading hint),trial_1_paired_neutral,74,541,37,24,6.8,4.4,2.4,0.6,4.2
+Correction (matched-layout sensitivity),matched_layout_both_trials,22,481,59,29,20.8,10.2,6.6,2.8,10.8
+Switch to named lure (matched-layout sensitivity),matched_layout_both_trials,18,364,13,9,8.2,5.7,1.5,-0.6,3.8
+Unmarked clean repeat switch,trial_1_repeat,78,1014,53,,5.2,,,,
