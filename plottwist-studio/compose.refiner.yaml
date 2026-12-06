@@ -1,0 +1,12 @@
+# Opt-in: docker compose -f compose.yaml -f compose.refiner.yaml up --build -d
+services:
+  api:
+    environment:
+      OPENROUTER_API_KEY_FILE: /run/secrets/openrouter-key
+      OPENROUTER_REFINER_MODEL: ${OPENROUTER_REFINER_MODEL:-openai/gpt-4.1-nano}
+    secrets:
+      - source: openrouter_key
+        target: openrouter-key
+secrets:
+  openrouter_key:
+    file: ${OPENROUTER_KEY_FILE:-./openrouter-key}

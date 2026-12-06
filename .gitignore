@@ -10,3 +10,11 @@ __pycache__/
 .env
 *openrouter*.txt
 openrouter-key
+/plottwist-studio/node_modules/
+/plottwist-studio/dist/
+/plottwist-studio/backend/.venv/
+/plottwist-studio/.plottwist/
+/plottwist-studio/exports/*
+!/plottwist-studio/exports/.gitkeep
+/plottwist-studio/.env
+/plottwist-studio/openrouter-key

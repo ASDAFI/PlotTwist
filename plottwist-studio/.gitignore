@@ -1,0 +1,13 @@
+node_modules/
+dist/
+backend/.venv/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.plottwist/
+exports/*
+!exports/.gitkeep
+.env
+openrouter-key
+*.tsbuildinfo
+.DS_Store

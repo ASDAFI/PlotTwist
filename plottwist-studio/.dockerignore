@@ -1,0 +1,10 @@
+.git
+.env
+.plottwist
+node_modules
+dist
+backend
+exports
+tests
+openrouter-key
+.DS_Store

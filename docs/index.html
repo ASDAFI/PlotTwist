@@ -384,8 +384,12 @@ python -m benchmark score --run-dir runs/local --output-dir results</code></pre>
           <p><code>benchmark/domains/reporting/</code> computes paired hint transitions, 10,000-replicate cluster bootstrap CIs, and writes all CSV outputs.</p>
         </div>
         <div class="repro-card">
+          <strong>Dataset Labeling Studio</strong>
+          <p><code>plottwist-studio/</code> provides the web annotation tool (<code>cd plottwist-studio &amp;&amp; npm install &amp;&amp; npm run dev</code>, or <code>docker compose up --build</code>).</p>
+        </div>
+        <div class="repro-card">
           <strong>Standalone Verification Tests</strong>
-          <p>Run <code>python -m unittest discover -s tests</code> to verify prompt formatting, answer parsing, spend reservations, and scoreboard export offline.</p>
+          <p>Run <code>python -m unittest discover -s tests</code> (and <code>npm test</code> in <code>plottwist-studio/</code>) to verify the pipeline offline.</p>
         </div>
       </div>
     </section>
