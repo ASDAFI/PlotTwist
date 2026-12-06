@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>PlotTwist — Weighing Competing Visual Evidence in LVLMs</title>
-  <meta name="description" content="PlotTwist evaluates how large vision-language models weigh competing visual evidence across 78 multiple-choice visual riddles, 13 LVLMs, and 8,775 paired visual-hint evaluations." />
+  <title>PlotTwist — Deception-Aware Visual Reasoning Benchmark for LVLMs</title>
+  <meta name="description" content="PlotTwist evaluates deception-aware visual reasoning in large vision-language models across 78 multiple-choice visual riddles with deceptive clues, diagnostic evidence, and 8,775 paired visual-hint evaluations." />
   <script>
     (function () {
       try {
@@ -51,7 +51,7 @@
       </div>
       <h1>PlotTwist</h1>
       <p class="hero-subtitle">
-        A visual riddle benchmark for measuring how large vision-language models weigh competing visual evidence and revise decisions under diagnostic versus misleading visual hints.
+        A visual riddle benchmark for evaluating deception-aware reasoning in large vision-language models — testing whether models resist plausible visual deceptions, prioritize diagnostic evidence, and revise decisions under deceptive versus diagnostic hints.
       </p>
       <div class="author-line">
         <strong>PlotTwist Benchmark Project</strong> &middot; Code, Evaluation Pipeline &amp; Verified Scoreboard
@@ -408,7 +408,7 @@ python -m benchmark score --run-dir runs/local --output-dir results</code></pre>
       <div class="code-block-wrap">
         <button class="copy-btn" data-copy="bibtex-snippet">Copy</button>
         <pre><code id="bibtex-snippet">@misc{plottwist2026,
-  title  = {PlotTwist: Evaluating How Vision-Language Models Weigh Competing Visual Evidence},
+  title  = {PlotTwist: Evaluating Deception-Aware Visual Reasoning in Vision-Language Models},
   author = {Sadafi, Ali},
   year   = {2026},
   url    = {https://asdafi.github.io/PlotTwist}
