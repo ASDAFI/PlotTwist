@@ -8,7 +8,6 @@ const PROVIDER_META = {
 };
 
 const FIRST_PASS = [
-  { model: "google/gemini-3.5-flash", intended_count: 138, lure_count: 30, other_count: 10, total: 178, intended_pct: 77.5, lure_pct: 16.9, other_pct: 5.6 },
   { model: "openai/gpt-5.6-sol", intended_count: 116, lure_count: 46, other_count: 16, total: 178, intended_pct: 65.2, lure_pct: 25.8, other_pct: 9.0 },
   { model: "anthropic/claude-sonnet-5", intended_count: 80, lure_count: 73, other_count: 25, total: 178, intended_pct: 44.9, lure_pct: 41.0, other_pct: 14.0 },
   { model: "qwen/qwen3-vl-8b-instruct", intended_count: 77, lure_count: 70, other_count: 31, total: 178, intended_pct: 43.3, lure_pct: 39.3, other_pct: 17.4 },
@@ -23,26 +22,25 @@ const FIRST_PASS = [
 ];
 
 const FIRST_PASS_ALL = {
-  model: "All models (12 LVLMs)",
-  intended_count: 929,
-  lure_count: 860,
-  other_count: 347,
-  total: 2136,
-  intended_pct: 43.5,
-  lure_pct: 40.3,
-  other_pct: 16.2,
+  model: "All models (11 LVLMs)",
+  intended_count: 791,
+  lure_count: 830,
+  other_count: 337,
+  total: 1958,
+  intended_pct: 40.4,
+  lure_pct: 42.4,
+  other_pct: 17.2,
 };
 
 const HINTS = [
-  { event: "Correction (diagnostic hint)", shortLabel: "Diagnostic correction (all)", scope: "Trial 1 paired neutral", riddles: 174, pairs: 1175, hint: "15.9%", neutral: "8.3%", diff: "+7.6 [+5.2, +10.0]", val: 7.6, lo: 5.2, hi: 10.0, positive: true },
-  { event: "Correction (matched-layout sensitivity)", shortLabel: "Diagnostic (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 58, pairs: 547, hint: "17.2%", neutral: "6.9%", diff: "+6.2 [+4.2, +8.3]", val: 6.2, lo: 4.2, hi: 8.3, positive: true },
-  { event: "Switch to named lure (misleading hint)", shortLabel: "Misleading switch (all)", scope: "Trial 1 paired neutral", riddles: 174, pairs: 1031, hint: "8.1%", neutral: "4.8%", diff: "+3.4 [+1.6, +5.2]", val: 3.4, lo: 1.6, hi: 5.2, positive: true },
-  { event: "Switch to named lure (matched-layout sensitivity)", shortLabel: "Misleading (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 39, pairs: 267, hint: "8.6%", neutral: "4.5%", diff: "+2.2 [+0.5, +4.2]", val: 2.2, lo: 0.5, hi: 4.2, positive: true },
-  { event: "Unmarked clean repeat switch", shortLabel: null, scope: "Trial 1 repeat baseline", riddles: 178, pairs: 2136, hint: "4.4%", neutral: "—", diff: "93 / 2,136 switched", val: null, lo: null, hi: null, positive: false },
+  { event: "Correction (diagnostic hint)", shortLabel: "Diagnostic correction (all)", scope: "Trial 1 paired neutral", riddles: 174, pairs: 1136, hint: "15.1%", neutral: "8.3%", diff: "+6.8 [+4.5, +9.0]", val: 6.8, lo: 4.5, hi: 9.0, positive: true },
+  { event: "Correction (matched-layout sensitivity)", shortLabel: "Diagnostic (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 58, pairs: 532, hint: "16.9%", neutral: "7.0%", diff: "+6.5 [+4.4, +8.7]", val: 6.5, lo: 4.4, hi: 8.7, positive: true },
+  { event: "Switch to named lure (misleading hint)", shortLabel: "Misleading switch (all)", scope: "Trial 1 paired neutral", riddles: 174, pairs: 876, hint: "8.8%", neutral: "4.9%", diff: "+3.9 [+2.1, +5.8]", val: 3.9, lo: 2.1, hi: 5.8, positive: true },
+  { event: "Switch to named lure (matched-layout sensitivity)", shortLabel: "Misleading (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 39, pairs: 226, hint: "8.8%", neutral: "4.4%", diff: "+2.2 [+0.7, +3.8]", val: 2.2, lo: 0.7, hi: 3.8, positive: true },
+  { event: "Unmarked clean repeat switch", shortLabel: null, scope: "Trial 1 repeat baseline", riddles: 178, pairs: 1958, hint: "4.5%", neutral: "—", diff: "89 / 1,958 switched", val: null, lo: null, hi: null, positive: false },
 ];
 
 const BY_MODEL = [
-  { model: "google/gemini-3.5-flash", fl_rec: 184, fl_pri: 176, all_rec: 957, all_pri: 945, pri_miss: 25 },
   { model: "openai/gpt-5.6-sol", fl_rec: 153, fl_pri: 153, all_rec: 787, all_pri: 787, pri_miss: 5 },
   { model: "anthropic/claude-sonnet-5", fl_rec: 105, fl_pri: 105, all_rec: 567, all_pri: 567, pri_miss: 0 },
   { model: "qwen/qwen3-vl-8b-instruct", fl_rec: 101, fl_pri: 96, all_rec: 517, all_pri: 491, pri_miss: 70 },
@@ -137,7 +135,7 @@ function renderStackedChart() {
     `;
   }).join("");
 
-  container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="First-pass response distribution across 12 models">${gridLines}${bars}</svg>`;
+  container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="First-pass response distribution across 11 models">${gridLines}${bars}</svg>`;
 }
 
 function renderForestChart() {

@@ -3,7 +3,6 @@ openai/gpt-5.6-sol,all replies,1181,787,5,787,0
 openai/gpt-4o,all replies,1181,540,21,548,0
 openai/gpt-4o-mini,all replies,1181,363,30,373,0
 anthropic/claude-sonnet-5,all replies,1181,567,0,567,0
-google/gemini-3.5-flash,all replies,1181,945,25,957,0
 meta-llama/llama-4-maverick,all replies,1181,430,4,430,0
 meta-llama/llama-4-scout,all replies,1181,449,2,450,0
 qwen/qwen3-vl-8b-instruct,all replies,1181,491,70,517,0
@@ -15,7 +14,6 @@ openai/gpt-5.6-sol,first look,231,153,2,153,0
 openai/gpt-4o,first look,231,91,21,99,0
 openai/gpt-4o-mini,first look,231,74,6,76,0
 anthropic/claude-sonnet-5,first look,231,105,0,105,0
-google/gemini-3.5-flash,first look,231,176,13,184,0
 meta-llama/llama-4-maverick,first look,231,85,4,85,0
 meta-llama/llama-4-scout,first look,231,83,2,84,0
 qwen/qwen3-vl-8b-instruct,first look,231,96,14,101,0

@@ -1,20 +1,10 @@
 {
   "dataset_items": 178,
-  "models": 12,
-  "total_evaluations": 14172,
-  "total_correct": 6371,
-  "pooled_accuracy_pct": 44.95,
+  "models": 11,
+  "total_evaluations": 12991,
+  "total_correct": 5414,
+  "pooled_accuracy_pct": 41.68,
   "first_pass": [
-    {
-      "model": "google/gemini-3.5-flash",
-      "intended_count": 138,
-      "lure_count": 30,
-      "other_count": 10,
-      "total": 178,
-      "intended_pct": 77.5,
-      "lure_pct": 16.9,
-      "other_pct": 5.6
-    },
     {
       "model": "openai/gpt-5.6-sol",
       "intended_count": 116,
@@ -127,66 +117,66 @@
     }
   ],
   "first_pass_all": {
-    "model": "All models (12 LVLMs)",
-    "intended_count": 929,
-    "lure_count": 860,
-    "other_count": 347,
-    "total": 2136,
-    "intended_pct": 43.5,
-    "lure_pct": 40.3,
-    "other_pct": 16.2
+    "model": "All models (11 LVLMs)",
+    "intended_count": 791,
+    "lure_count": 830,
+    "other_count": 337,
+    "total": 1958,
+    "intended_pct": 40.4,
+    "lure_pct": 42.4,
+    "other_pct": 17.2
   },
   "hint_transitions": [
     {
       "event": "Correction (diagnostic hint)",
       "scope": "Trial 1 paired neutral",
       "riddles": 174,
-      "eligible_pairs": 1175,
-      "hint_pct": 15.9,
+      "eligible_pairs": 1136,
+      "hint_pct": 15.1,
       "neutral_pct": 8.3,
-      "diff_pp": 7.6,
-      "ci_low_pp": 5.2,
-      "ci_high_pp": 10.0
+      "diff_pp": 6.8,
+      "ci_low_pp": 4.5,
+      "ci_high_pp": 9.0
     },
     {
       "event": "Correction (matched-layout sensitivity)",
       "scope": "Matched boxes, Trials 1 & 2",
       "riddles": 58,
-      "eligible_pairs": 547,
-      "hint_pct": 17.2,
-      "neutral_pct": 6.9,
-      "diff_pp": 6.2,
-      "ci_low_pp": 4.2,
-      "ci_high_pp": 8.3
+      "eligible_pairs": 532,
+      "hint_pct": 16.9,
+      "neutral_pct": 7.0,
+      "diff_pp": 6.5,
+      "ci_low_pp": 4.4,
+      "ci_high_pp": 8.7
     },
     {
       "event": "Switch to named lure (misleading hint)",
       "scope": "Trial 1 paired neutral",
       "riddles": 174,
-      "eligible_pairs": 1031,
-      "hint_pct": 8.1,
-      "neutral_pct": 4.8,
-      "diff_pp": 3.4,
-      "ci_low_pp": 1.6,
-      "ci_high_pp": 5.2
+      "eligible_pairs": 876,
+      "hint_pct": 8.8,
+      "neutral_pct": 4.9,
+      "diff_pp": 3.9,
+      "ci_low_pp": 2.1,
+      "ci_high_pp": 5.8
     },
     {
       "event": "Switch to named lure (matched-layout sensitivity)",
       "scope": "Matched boxes, Trials 1 & 2",
       "riddles": 39,
-      "eligible_pairs": 267,
-      "hint_pct": 8.6,
-      "neutral_pct": 4.5,
+      "eligible_pairs": 226,
+      "hint_pct": 8.8,
+      "neutral_pct": 4.4,
       "diff_pp": 2.2,
-      "ci_low_pp": 0.5,
-      "ci_high_pp": 4.2
+      "ci_low_pp": 0.7,
+      "ci_high_pp": 3.8
     },
     {
       "event": "Unmarked clean repeat switch",
       "scope": "Trial 1 repeat baseline",
       "riddles": 178,
-      "eligible_pairs": 2136,
-      "hint_pct": 4.4,
+      "eligible_pairs": 1958,
+      "hint_pct": 4.5,
       "neutral_pct": "",
       "diff_pp": "",
       "ci_low_pp": "",
@@ -228,15 +218,6 @@
       "primary_correct": 567,
       "primary_missing_choice": 0,
       "recovered_correct": 567,
-      "recovered_missing_choice": 0
-    },
-    {
-      "model": "google/gemini-3.5-flash",
-      "scope": "all replies",
-      "replies": 1181,
-      "primary_correct": 945,
-      "primary_missing_choice": 25,
-      "recovered_correct": 957,
       "recovered_missing_choice": 0
     },
     {
@@ -336,15 +317,6 @@
       "primary_correct": 105,
       "primary_missing_choice": 0,
       "recovered_correct": 105,
-      "recovered_missing_choice": 0
-    },
-    {
-      "model": "google/gemini-3.5-flash",
-      "scope": "first look",
-      "replies": 231,
-      "primary_correct": 176,
-      "primary_missing_choice": 13,
-      "recovered_correct": 184,
       "recovered_missing_choice": 0
     },
     {
