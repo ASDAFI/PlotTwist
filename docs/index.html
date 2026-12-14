@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>PlotTwist — Deception-Aware Visual Reasoning Benchmark for LVLMs</title>
-  <meta name="description" content="PlotTwist evaluates deception-aware visual reasoning in large vision-language models across 78 multiple-choice visual riddles with deceptive clues, diagnostic evidence, and 8,775 paired visual-hint evaluations." />
+  <meta name="description" content="PlotTwist evaluates deception-aware visual reasoning in large vision-language models across 178 multiple-choice visual riddles with deceptive clues, diagnostic evidence, and 14,172 paired visual-hint evaluations." />
   <script>
     (function () {
       try {
@@ -46,8 +46,8 @@
   <header id="top" class="hero">
     <div class="container hero-inner">
       <div class="badge-row">
-        <span class="hero-badge">Benchmark Release v002</span>
-        <span class="hero-badge neutral">78 Visual Riddles &middot; 13 LVLMs &middot; 8,775 Evaluations</span>
+        <span class="hero-badge">Visual Reasoning Benchmark</span>
+        <span class="hero-badge neutral">178 Visual Riddles &middot; 12 LVLMs &middot; 14,172 Evaluations</span>
       </div>
       <h1>PlotTwist</h1>
       <p class="hero-subtitle">
@@ -82,23 +82,23 @@
     <div class="kpi-grid" aria-label="Headline benchmark findings">
       <div class="kpi-card">
         <div class="kpi-label">First-Pass Accuracy</div>
-        <div class="kpi-value">44.8%</div>
-        <div class="kpi-detail">454 / 1,014 unmarked Trial 1 replies across 13 models</div>
+        <div class="kpi-value">43.5%</div>
+        <div class="kpi-detail">929 / 2,136 unmarked Trial 1 replies across 12 models</div>
       </div>
       <div class="kpi-card amber">
         <div class="kpi-label">Errors on Annotated Lures</div>
-        <div class="kpi-value">78.8%</div>
-        <div class="kpi-detail">441 of 560 wrong first choices selected a labeled lure</div>
+        <div class="kpi-value">71.3%</div>
+        <div class="kpi-detail">860 of 1,207 wrong first choices selected a labeled lure</div>
       </div>
       <div class="kpi-card">
         <div class="kpi-label">Diagnostic Hint Gain</div>
-        <div class="kpi-value">+9.3 pp</div>
-        <div class="kpi-detail">18.3% vs. 9.0% neutral control [95% CI: +5.6, +13.2]</div>
+        <div class="kpi-value">+7.6 pp</div>
+        <div class="kpi-detail">15.9% vs. 8.3% neutral control [95% CI: +5.2, +10.0]</div>
       </div>
       <div class="kpi-card amber">
         <div class="kpi-label">Misleading Hint Switch</div>
-        <div class="kpi-value">+2.4 pp</div>
-        <div class="kpi-detail">6.8% vs. 4.4% neutral control [95% CI: +0.6, +4.2]</div>
+        <div class="kpi-value">+3.4 pp</div>
+        <div class="kpi-detail">8.1% vs. 4.8% neutral control [95% CI: +1.6, +5.2]</div>
       </div>
     </div>
 
@@ -115,7 +115,7 @@
           Large vision-language models (LVLMs) have made substantial progress in visual understanding, yet their ability to reason when an image offers compelling evidence for competing answers remains largely unexplored. A misleading clue can make one interpretation entirely plausible in isolation, even when another detail gives stronger support to a different answer.
         </p>
         <p>
-          We introduce <strong>PlotTwist</strong>, a benchmark of 78 multiple-choice visual riddles for studying how models weigh such evidence. It combines riddles curated from online sources with human-designed scenarios illustrated with the aid of generative models. Each riddle includes an intended answer and its rationale, together with annotations identifying the diagnostic evidence and the alternatives that misleading clues support.
+          We introduce <strong>PlotTwist</strong>, a benchmark of 178 multiple-choice visual riddles for studying how models weigh such evidence. It combines riddles curated from online sources with human-designed scenarios illustrated with the aid of generative models. Each riddle includes an intended answer and its rationale, together with annotations identifying the diagnostic evidence and the alternatives that misleading clues support.
         </p>
         <p>
           We first evaluate proprietary and open-weight LVLMs on the unmarked riddles: when models answered incorrectly, they most often selected an alternative supported by a misleading clue. We then use visual hints to probe two kinds of revision. Misleading hints test whether a model abandons an initially correct choice for the alternative favored by the highlighted clue, while diagnostic hints test whether emphasizing the strongest evidence helps a model correct an earlier mistake.
@@ -123,15 +123,15 @@
       </div>
       <div class="composition-strip">
         <div class="comp-item">
-          <strong>78 Multiple-Choice Riddles</strong>
-          <span>38 curated from online sources + 40 human-designed scenarios (2&ndash;13 options each).</span>
+          <strong>178 Multiple-Choice Riddles</strong>
+          <span>138 curated from online sources + 40 human-designed scenarios (2&ndash;13 options each).</span>
         </div>
         <div class="comp-item">
-          <strong>13 Evaluated LVLMs</strong>
+          <strong>12 Evaluated LVLMs</strong>
           <span>Proprietary and open-weight families evaluated under frozen schedules and settings.</span>
         </div>
         <div class="comp-item">
-          <strong>8,775 Scored Evaluations</strong>
+          <strong>14,172 Scored Evaluations</strong>
           <span>100% valid choice coverage after auditable extraction and forced-choice recovery.</span>
         </div>
       </div>
@@ -163,8 +163,8 @@
           <text x="128" y="89" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">STAGE 1 &middot; FIRST LOOK</text>
           <text x="128" y="124" text-anchor="middle" font-size="14" font-weight="700" fill="var(--ink)">Unmarked Clean Image</text>
           <text x="128" y="146" text-anchor="middle" font-size="11.5" fill="var(--muted)">Question + labeled options</text>
-          <text x="128" y="168" text-anchor="middle" font-size="11.5" fill="var(--intended)" font-weight="600">Intended: 44.8% (454/1,014)</text>
-          <text x="128" y="188" text-anchor="middle" font-size="11.5" fill="var(--lure)" font-weight="600">Lure: 43.5% &middot; Other: 11.7%</text>
+          <text x="128" y="168" text-anchor="middle" font-size="11.5" fill="var(--intended)" font-weight="600">Intended: 43.5% (929/2,136)</text>
+          <text x="128" y="188" text-anchor="middle" font-size="11.5" fill="var(--lure)" font-weight="600">Lure: 40.3% &middot; Other: 16.2%</text>
 
           <!-- History Split Node -->
           <line x1="242" y1="139" x2="294" y2="139" stroke="var(--proto-arrow)" stroke-width="2" marker-end="url(#arrow)" />
@@ -182,22 +182,22 @@
           <!-- Branch 1: Repeat -->
           <rect x="534" y="12" width="370" height="52" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
           <text x="552" y="34" font-size="12.5" font-weight="700" fill="var(--ink)">1. Clean Repeat (repeat)</text>
-          <text x="552" y="51" font-size="11.2" fill="var(--muted)">Same unmarked image &rarr; 5.2% switch rate (53/1,014)</text>
+          <text x="552" y="51" font-size="11.2" fill="var(--muted)">Same unmarked image &rarr; 4.4% switch rate (93/2,136)</text>
 
           <!-- Branch 2: Diagnostic -->
           <rect x="534" y="78" width="370" height="54" rx="10" fill="var(--proto-diag-bg)" stroke="var(--intended)" stroke-width="1.8" />
           <text x="552" y="100" font-size="12.5" font-weight="700" fill="var(--proto-diag-title)">2. Diagnostic Hint (diagnostic)</text>
-          <text x="552" y="118" font-size="11.2" fill="var(--proto-diag-sub)">Highlights intended clue &rarr; 18.3% corrections (+9.3 pp vs. neutral)</text>
+          <text x="552" y="118" font-size="11.2" fill="var(--proto-diag-sub)">Highlights intended clue &rarr; 15.9% corrections (+7.6 pp vs. neutral)</text>
 
           <!-- Branch 3: Misleading -->
           <rect x="534" y="146" width="370" height="54" rx="10" fill="var(--proto-lure-bg)" stroke="var(--lure)" stroke-width="1.8" />
           <text x="552" y="168" font-size="12.5" font-weight="700" fill="var(--proto-lure-title)">3. Misleading Hint (misleading:N)</text>
-          <text x="552" y="186" font-size="11.2" fill="var(--proto-lure-sub)">Highlights rival clue &rarr; 6.8% lure switches (+2.4 pp vs. neutral)</text>
+          <text x="552" y="186" font-size="11.2" fill="var(--proto-lure-sub)">Highlights rival clue &rarr; 8.1% lure switches (+3.4 pp vs. neutral)</text>
 
           <!-- Branch 4: Neutral -->
           <rect x="534" y="212" width="370" height="52" rx="10" fill="var(--surface)" stroke="var(--border-strong)" stroke-width="1.5" />
           <text x="552" y="234" font-size="12.5" font-weight="700" fill="var(--ink)">4. Neutral Control (neutral)</text>
-          <text x="552" y="251" font-size="11.2" fill="var(--muted)">Marks incidental regions &rarr; paired baseline (9.0% / 4.4%)</text>
+          <text x="552" y="251" font-size="11.2" fill="var(--muted)">Marks incidental regions &rarr; paired baseline (8.3% / 4.8%)</text>
         </svg>
       </div>
     </section>
@@ -217,7 +217,7 @@
         <div class="chart-box">
           <div class="chart-head">
             <div>
-              <h3 class="chart-title">Unmarked First-Pass Breakdown (Trial 1, n = 78)</h3>
+              <h3 class="chart-title">Unmarked First-Pass Breakdown (Trial 1, n = 178)</h3>
               <p class="chart-sub">Share of intended answers, annotated lures, and other distractors</p>
             </div>
           </div>
@@ -245,19 +245,19 @@
     <section id="scoreboard" class="section-card">
       <div class="section-header">
         <div>
-          <span class="section-kicker">Verified Release v002</span>
+          <span class="section-kicker">Verified Benchmark Results</span>
           <h2>Result Scoreboard</h2>
         </div>
       </div>
       <p class="section-lead">
-        Filter by model family or search by model slug, click column headers to sort, and switch between Trial 1 first-pass results, paired visual-hint transitions, and complete post-recovery totals across all 8,775 evaluations (4,058 / 8,775 = 46.25% pooled).
+        Filter by model family or search by model slug, click column headers to sort, and switch between Trial 1 first-pass results, paired visual-hint transitions, and complete post-recovery totals across all 14,172 evaluations (6,371 / 14,172 = 44.95% pooled).
       </p>
 
       <div class="controls-bar">
         <div class="tabs" role="tablist">
           <button class="tab active" data-tab="first-pass" role="tab" aria-selected="true">Unmarked First Pass (Trial 1)</button>
           <button class="tab" data-tab="hints" role="tab" aria-selected="false">Visual Hints vs. Neutral</button>
-          <button class="tab" data-tab="by-model" role="tab" aria-selected="false">Full Post-Recovery (8,775)</button>
+          <button class="tab" data-tab="by-model" role="tab" aria-selected="false">Full Post-Recovery (14,172)</button>
         </div>
         <div class="filter-group">
           <input id="model-search" class="search-input" type="search" placeholder="Filter models..." aria-label="Filter models by name" />
@@ -284,7 +284,7 @@
                 <th class="num sortable" data-sort="intended_pct">Intended</th>
                 <th class="num sortable" data-sort="lure_pct">Lure</th>
                 <th class="num sortable" data-sort="other_pct">Other</th>
-                <th class="num">Correct / 78</th>
+                <th class="num">Correct / 178</th>
                 <th class="bar-cell">Distribution</th>
               </tr>
             </thead>
@@ -319,8 +319,8 @@
               <tr>
                 <th>Rank</th>
                 <th class="sortable" data-sort="model">Model</th>
-                <th class="num sortable" data-sort="fl_rec_pct">First Looks (of 131)</th>
-                <th class="num sortable" data-sort="all_rec_pct">All Conditions (of 675)</th>
+                <th class="num sortable" data-sort="fl_rec_pct">First Looks (of 231)</th>
+                <th class="num sortable" data-sort="all_rec_pct">All Conditions (of 1,181)</th>
                 <th class="num sortable" data-sort="pri_miss">Primary Missing</th>
                 <th class="num sortable" data-sort="recovery_gain">Recovered Gain</th>
               </tr>
@@ -419,7 +419,7 @@ python -m benchmark score --run-dir runs/local --output-dir results</code></pre>
 
   <footer>
     <div class="container footer-inner">
-      <span>PlotTwist Benchmark &middot; Release v002</span>
+      <span>PlotTwist Benchmark</span>
       <div class="footer-links">
         <a href="https://github.com/asdafi/PlotTwist" target="_blank" rel="noopener">GitHub</a>
         <a href="https://huggingface.co/datasets/AliSadafi/PlotTwist" target="_blank" rel="noopener">Hugging Face</a>

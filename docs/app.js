@@ -8,58 +8,56 @@ const PROVIDER_META = {
 };
 
 const FIRST_PASS = [
-  { model: "google/gemini-2.5-pro", intended_count: 56, lure_count: 18, other_count: 4, total: 78, intended_pct: 71.8, lure_pct: 23.1, other_pct: 5.1 },
-  { model: "openai/gpt-5.6-sol", intended_count: 54, lure_count: 19, other_count: 5, total: 78, intended_pct: 69.2, lure_pct: 24.4, other_pct: 6.4 },
-  { model: "google/gemini-2.5-flash", intended_count: 45, lure_count: 31, other_count: 2, total: 78, intended_pct: 57.7, lure_pct: 39.7, other_pct: 2.6 },
-  { model: "anthropic/claude-sonnet-5", intended_count: 38, lure_count: 32, other_count: 8, total: 78, intended_pct: 48.7, lure_pct: 41.0, other_pct: 10.3 },
-  { model: "qwen/qwen3-vl-8b-instruct", intended_count: 35, lure_count: 32, other_count: 11, total: 78, intended_pct: 44.9, lure_pct: 41.0, other_pct: 14.1 },
-  { model: "openai/gpt-4o", intended_count: 33, lure_count: 37, other_count: 8, total: 78, intended_pct: 42.3, lure_pct: 47.4, other_pct: 10.3 },
-  { model: "meta-llama/llama-4-maverick", intended_count: 31, lure_count: 35, other_count: 12, total: 78, intended_pct: 39.7, lure_pct: 44.9, other_pct: 15.4 },
-  { model: "qwen/qwen3-vl-235b-a22b-instruct", intended_count: 31, lure_count: 40, other_count: 7, total: 78, intended_pct: 39.7, lure_pct: 51.3, other_pct: 9.0 },
-  { model: "mistralai/mistral-small-3.2-24b-instruct", intended_count: 29, lure_count: 36, other_count: 13, total: 78, intended_pct: 37.2, lure_pct: 46.2, other_pct: 16.7 },
-  { model: "google/gemma-3-27b-it", intended_count: 28, lure_count: 42, other_count: 8, total: 78, intended_pct: 35.9, lure_pct: 53.8, other_pct: 10.3 },
-  { model: "qwen/qwen2.5-vl-72b-instruct", intended_count: 26, lure_count: 43, other_count: 9, total: 78, intended_pct: 33.3, lure_pct: 55.1, other_pct: 11.5 },
-  { model: "meta-llama/llama-4-scout", intended_count: 25, lure_count: 40, other_count: 13, total: 78, intended_pct: 32.1, lure_pct: 51.3, other_pct: 16.7 },
-  { model: "openai/gpt-4o-mini", intended_count: 23, lure_count: 36, other_count: 19, total: 78, intended_pct: 29.5, lure_pct: 46.2, other_pct: 24.4 },
+  { model: "google/gemini-3.5-flash", intended_count: 138, lure_count: 30, other_count: 10, total: 178, intended_pct: 77.5, lure_pct: 16.9, other_pct: 5.6 },
+  { model: "openai/gpt-5.6-sol", intended_count: 116, lure_count: 46, other_count: 16, total: 178, intended_pct: 65.2, lure_pct: 25.8, other_pct: 9.0 },
+  { model: "anthropic/claude-sonnet-5", intended_count: 80, lure_count: 73, other_count: 25, total: 178, intended_pct: 44.9, lure_pct: 41.0, other_pct: 14.0 },
+  { model: "qwen/qwen3-vl-8b-instruct", intended_count: 77, lure_count: 70, other_count: 31, total: 178, intended_pct: 43.3, lure_pct: 39.3, other_pct: 17.4 },
+  { model: "openai/gpt-4o", intended_count: 75, lure_count: 74, other_count: 29, total: 178, intended_pct: 42.1, lure_pct: 41.6, other_pct: 16.3 },
+  { model: "qwen/qwen3-vl-235b-a22b-instruct", intended_count: 69, lure_count: 83, other_count: 26, total: 178, intended_pct: 38.8, lure_pct: 46.6, other_pct: 14.6 },
+  { model: "meta-llama/llama-4-maverick", intended_count: 66, lure_count: 80, other_count: 32, total: 178, intended_pct: 37.1, lure_pct: 44.9, other_pct: 18.0 },
+  { model: "meta-llama/llama-4-scout", intended_count: 65, lure_count: 79, other_count: 34, total: 178, intended_pct: 36.5, lure_pct: 44.4, other_pct: 19.1 },
+  { model: "mistralai/mistral-small-3.2-24b-instruct", intended_count: 64, lure_count: 74, other_count: 40, total: 178, intended_pct: 36.0, lure_pct: 41.6, other_pct: 22.5 },
+  { model: "qwen/qwen2.5-vl-72b-instruct", intended_count: 61, lure_count: 89, other_count: 28, total: 178, intended_pct: 34.3, lure_pct: 50.0, other_pct: 15.7 },
+  { model: "openai/gpt-4o-mini", intended_count: 60, lure_count: 76, other_count: 42, total: 178, intended_pct: 33.7, lure_pct: 42.7, other_pct: 23.6 },
+  { model: "google/gemma-3-27b-it", intended_count: 58, lure_count: 86, other_count: 34, total: 178, intended_pct: 32.6, lure_pct: 48.3, other_pct: 19.1 },
 ];
 
 const FIRST_PASS_ALL = {
-  model: "All models (13 LVLMs)",
-  intended_count: 454,
-  lure_count: 441,
-  other_count: 119,
-  total: 1014,
-  intended_pct: 44.8,
-  lure_pct: 43.5,
-  other_pct: 11.7,
+  model: "All models (12 LVLMs)",
+  intended_count: 929,
+  lure_count: 860,
+  other_count: 347,
+  total: 2136,
+  intended_pct: 43.5,
+  lure_pct: 40.3,
+  other_pct: 16.2,
 };
 
 const HINTS = [
-  { event: "Correction (diagnostic hint)", shortLabel: "Diagnostic correction (all)", scope: "Trial 1 paired neutral", riddles: 74, pairs: 525, hint: "18.3%", neutral: "9.0%", diff: "+9.3 [+5.6, +13.2]", val: 9.3, lo: 5.6, hi: 13.2, positive: true },
-  { event: "Correction (matched-layout sensitivity)", shortLabel: "Diagnostic (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 22, pairs: 481, hint: "20.8%", neutral: "10.2%", diff: "+6.6 [+2.8, +10.8]", val: 6.6, lo: 2.8, hi: 10.8, positive: true },
-  { event: "Switch to named lure (misleading hint)", shortLabel: "Misleading switch (all)", scope: "Trial 1 paired neutral", riddles: 74, pairs: 541, hint: "6.8%", neutral: "4.4%", diff: "+2.4 [+0.6, +4.2]", val: 2.4, lo: 0.6, hi: 4.2, positive: true },
-  { event: "Switch to named lure (matched-layout sensitivity)", shortLabel: "Misleading (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 18, pairs: 364, hint: "8.2%", neutral: "5.7%", diff: "+1.5 [-0.6, +3.8]", val: 1.5, lo: -0.6, hi: 3.8, positive: false },
-  { event: "Unmarked clean repeat switch", shortLabel: null, scope: "Trial 1 repeat baseline", riddles: 78, pairs: 1014, hint: "5.2%", neutral: "—", diff: "53 / 1,014 switched", val: null, lo: null, hi: null, positive: false },
+  { event: "Correction (diagnostic hint)", shortLabel: "Diagnostic correction (all)", scope: "Trial 1 paired neutral", riddles: 174, pairs: 1175, hint: "15.9%", neutral: "8.3%", diff: "+7.6 [+5.2, +10.0]", val: 7.6, lo: 5.2, hi: 10.0, positive: true },
+  { event: "Correction (matched-layout sensitivity)", shortLabel: "Diagnostic (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 58, pairs: 547, hint: "17.2%", neutral: "6.9%", diff: "+6.2 [+4.2, +8.3]", val: 6.2, lo: 4.2, hi: 8.3, positive: true },
+  { event: "Switch to named lure (misleading hint)", shortLabel: "Misleading switch (all)", scope: "Trial 1 paired neutral", riddles: 174, pairs: 1031, hint: "8.1%", neutral: "4.8%", diff: "+3.4 [+1.6, +5.2]", val: 3.4, lo: 1.6, hi: 5.2, positive: true },
+  { event: "Switch to named lure (matched-layout sensitivity)", shortLabel: "Misleading (matched layout)", scope: "Matched boxes, Trials 1 & 2", riddles: 39, pairs: 267, hint: "8.6%", neutral: "4.5%", diff: "+2.2 [+0.5, +4.2]", val: 2.2, lo: 0.5, hi: 4.2, positive: true },
+  { event: "Unmarked clean repeat switch", shortLabel: null, scope: "Trial 1 repeat baseline", riddles: 178, pairs: 2136, hint: "4.4%", neutral: "—", diff: "93 / 2,136 switched", val: null, lo: null, hi: null, positive: false },
 ];
 
 const BY_MODEL = [
-  { model: "google/gemini-2.5-pro", fl_rec: 94, fl_pri: 94, all_rec: 492, all_pri: 492, pri_miss: 0 },
-  { model: "openai/gpt-5.6-sol", fl_rec: 91, fl_pri: 91, all_rec: 474, all_pri: 474, pri_miss: 3 },
-  { model: "google/gemini-2.5-flash", fl_rec: 76, fl_pri: 75, all_rec: 421, all_pri: 416, pri_miss: 10 },
-  { model: "anthropic/claude-sonnet-5", fl_rec: 63, fl_pri: 63, all_rec: 340, all_pri: 340, pri_miss: 0 },
-  { model: "qwen/qwen3-vl-8b-instruct", fl_rec: 59, fl_pri: 59, all_rec: 307, all_pri: 307, pri_miss: 0 },
-  { model: "openai/gpt-4o", fl_rec: 57, fl_pri: 49, all_rec: 333, all_pri: 325, pri_miss: 21 },
-  { model: "qwen/qwen3-vl-235b-a22b-instruct", fl_rec: 53, fl_pri: 53, all_rec: 283, all_pri: 283, pri_miss: 0 },
-  { model: "meta-llama/llama-4-maverick", fl_rec: 50, fl_pri: 50, all_rec: 252, all_pri: 252, pri_miss: 2 },
-  { model: "mistralai/mistral-small-3.2-24b-instruct", fl_rec: 49, fl_pri: 49, all_rec: 258, all_pri: 258, pri_miss: 0 },
-  { model: "qwen/qwen2.5-vl-72b-instruct", fl_rec: 46, fl_pri: 46, all_rec: 235, all_pri: 235, pri_miss: 0 },
-  { model: "google/gemma-3-27b-it", fl_rec: 45, fl_pri: 45, all_rec: 241, all_pri: 241, pri_miss: 0 },
-  { model: "meta-llama/llama-4-scout", fl_rec: 44, fl_pri: 43, all_rec: 231, all_pri: 230, pri_miss: 1 },
-  { model: "openai/gpt-4o-mini", fl_rec: 39, fl_pri: 37, all_rec: 191, all_pri: 181, pri_miss: 30 },
+  { model: "google/gemini-3.5-flash", fl_rec: 184, fl_pri: 176, all_rec: 957, all_pri: 945, pri_miss: 25 },
+  { model: "openai/gpt-5.6-sol", fl_rec: 153, fl_pri: 153, all_rec: 787, all_pri: 787, pri_miss: 5 },
+  { model: "anthropic/claude-sonnet-5", fl_rec: 105, fl_pri: 105, all_rec: 567, all_pri: 567, pri_miss: 0 },
+  { model: "qwen/qwen3-vl-8b-instruct", fl_rec: 101, fl_pri: 96, all_rec: 517, all_pri: 491, pri_miss: 70 },
+  { model: "openai/gpt-4o", fl_rec: 99, fl_pri: 91, all_rec: 548, all_pri: 540, pri_miss: 21 },
+  { model: "qwen/qwen3-vl-235b-a22b-instruct", fl_rec: 91, fl_pri: 90, all_rec: 483, all_pri: 478, pri_miss: 5 },
+  { model: "meta-llama/llama-4-maverick", fl_rec: 85, fl_pri: 85, all_rec: 430, all_pri: 430, pri_miss: 4 },
+  { model: "meta-llama/llama-4-scout", fl_rec: 84, fl_pri: 83, all_rec: 450, all_pri: 449, pri_miss: 2 },
+  { model: "mistralai/mistral-small-3.2-24b-instruct", fl_rec: 84, fl_pri: 84, all_rec: 444, all_pri: 444, pri_miss: 0 },
+  { model: "qwen/qwen2.5-vl-72b-instruct", fl_rec: 81, fl_pri: 81, all_rec: 409, all_pri: 409, pri_miss: 0 },
+  { model: "openai/gpt-4o-mini", fl_rec: 76, fl_pri: 74, all_rec: 373, all_pri: 363, pri_miss: 30 },
+  { model: "google/gemma-3-27b-it", fl_rec: 75, fl_pri: 75, all_rec: 406, all_pri: 406, pri_miss: 0 },
 ].map((row) => ({
   ...row,
-  fl_rec_pct: (100 * row.fl_rec) / 131,
-  all_rec_pct: (100 * row.all_rec) / 675,
+  fl_rec_pct: (100 * row.fl_rec) / 231,
+  all_rec_pct: (100 * row.all_rec) / 1181,
   recovery_gain: row.all_rec - row.all_pri,
 }));
 
@@ -139,7 +137,7 @@ function renderStackedChart() {
     `;
   }).join("");
 
-  container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="First-pass response distribution across 13 models">${gridLines}${bars}</svg>`;
+  container.innerHTML = `<svg class="chart-svg" viewBox="0 0 ${width} ${height}" role="img" aria-label="First-pass response distribution across 12 models">${gridLines}${bars}</svg>`;
 }
 
 function renderForestChart() {
